@@ -1,86 +1,224 @@
 /* ==========================================================================
-   Huisstijl writeup. Eén hoofdkleur, licht en donker thema.
+   Huisstijl writeup, gelijk aan het portfolio (portfolio.xandropalomo03.workers.dev):
+   navy tekst, één indigo accent, dunne titels in Inter, pilvormige knoppen.
    ========================================================================== */
-
-:root {
-  --wu-kleur: #4f46e5;
-  --wu-kleur-donker: #3730a3;
-  --wu-kleur-licht: #818cf8;
-  --wu-kleur-zacht: #eef2ff;
-}
 
 /* ---------- Licht thema ---------- */
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: var(--wu-kleur);
-  --md-primary-fg-color--light: var(--wu-kleur-licht);
-  --md-primary-fg-color--dark: var(--wu-kleur-donker);
-  --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: var(--wu-kleur);
-  --md-typeset-a-color: var(--wu-kleur-donker);
-
-  --md-default-bg-color: #ffffff;
-  --md-default-fg-color: #111827;
-  --md-default-fg-color--light: #4b5563;
-  --md-default-fg-color--lighter: #9ca3af;
-  --md-default-fg-color--lightest: #e5e7eb;
-  --md-typeset-color: #1f2937;
-  --md-code-bg-color: #f4f5f7;
-  --md-code-fg-color: var(--wu-kleur-donker);
-
-  --wu-header-bg: rgb(255 255 255 / 82%);
-  --wu-header-rand: #e5e7eb;
-  --wu-tab-actief-bg: var(--wu-kleur-zacht);
-  --wu-tab-actief-fg: var(--wu-kleur-donker);
+  --wu-bg: #ffffff;
+  --wu-surface: #f6f9fc;
+  --wu-ink: #0d253d;
+  --wu-ink-2: #273951;
+  --wu-muted: #64748d;
+  --wu-line: #e3e8ee;
+  --wu-accent: #533afd;
+  --wu-tag-bg: #ecebff;
+  --wu-header-bg: rgb(255 255 255 / 85%);
 }
 
 /* ---------- Donker thema ---------- */
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--wu-kleur-licht);
-  --md-primary-fg-color--light: var(--wu-kleur-licht);
-  --md-primary-fg-color--dark: var(--wu-kleur);
+  --wu-bg: #0b1226;
+  --wu-surface: #111a33;
+  --wu-ink: #e8edf5;
+  --wu-ink-2: #c7d0de;
+  --wu-muted: #8b97ad;
+  --wu-line: #24304f;
+  --wu-accent: #9d93ff;
+  --wu-tag-bg: #232463;
+  --wu-header-bg: rgb(11 18 38 / 85%);
+  --md-footer-bg-color: #080e1e;
+  --md-footer-bg-color--dark: #060a17;
+}
+
+/* Theme tokens of Zensical/Material, fed from the palette above. */
+[data-md-color-scheme] {
+  --md-primary-fg-color: var(--wu-accent);
+  --md-primary-fg-color--light: var(--wu-accent);
+  --md-primary-fg-color--dark: var(--wu-accent);
   --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: var(--wu-kleur-licht);
-  --md-typeset-a-color: var(--wu-kleur-licht);
+  --md-accent-fg-color: var(--wu-accent);
+  --md-accent-fg-color--transparent: var(--wu-tag-bg);
+  --md-typeset-a-color: var(--wu-accent);
 
-  --md-default-bg-color: #12141c;
-  --md-default-fg-color: #f3f4f6;
-  --md-default-fg-color--light: #c7cad4;
-  --md-default-fg-color--lighter: #8a8fa0;
-  --md-default-fg-color--lightest: #2a2e3b;
-  --md-typeset-color: #e5e7eb;
-  --md-code-bg-color: #1c1f2b;
-  --md-code-fg-color: #c7d2fe;
-  --md-footer-bg-color: #0d0f15;
-  --md-footer-bg-color--dark: #0a0b10;
+  --md-default-bg-color: var(--wu-bg);
+  --md-default-fg-color: var(--wu-ink);
+  --md-default-fg-color--light: var(--wu-muted);
+  --md-default-fg-color--lighter: var(--wu-muted);
+  --md-default-fg-color--lightest: var(--wu-line);
+  --md-typeset-color: var(--wu-ink-2);
+  --md-code-bg-color: var(--wu-surface);
+  --md-code-fg-color: var(--wu-ink);
 
-  --wu-header-bg: rgb(18 20 28 / 80%);
-  --wu-header-rand: #262a36;
-  --wu-tab-actief-bg: rgb(129 140 248 / 16%);
-  --wu-tab-actief-fg: #c7d2fe;
+  --md-mermaid-font-family: Inter, system-ui, sans-serif;
+  --md-mermaid-node-bg-color: var(--wu-tag-bg);
+  --md-mermaid-node-fg-color: var(--wu-ink);
+  --md-mermaid-edge-color: var(--wu-muted);
+  --md-mermaid-label-bg-color: var(--wu-bg);
+  --md-mermaid-label-fg-color: var(--wu-ink);
+}
+
+::selection {
+  background: var(--wu-tag-bg);
+  color: var(--wu-ink);
+}
+
+/* ---------- Typografie: dunne, grote titels zoals op het portfolio ---------- */
+.md-typeset {
+  font-weight: 300;
+  text-wrap: pretty;
+}
+.md-typeset strong,
+.md-typeset b,
+.md-typeset dt,
+.md-typeset th {
+  font-weight: 500;
+  color: var(--wu-ink);
+}
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 300;
+  color: var(--wu-ink);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.md-typeset h1 {
+  font-size: 2.4em;
+  line-height: 1.1;
+  margin-bottom: 0.8em;
+}
+.md-typeset h2 {
+  font-size: 1.6em;
+  line-height: 1.15;
+}
+.md-typeset h3 {
+  font-weight: 500;
+  color: var(--wu-ink);
+  letter-spacing: -0.01em;
+}
+.md-typeset a {
+  text-underline-offset: 0.18em;
 }
 
 /* ---------- Kopbalk en tabs: rustig vlak met wazige achtergrond ---------- */
 .md-header,
 .md-tabs {
   background-color: var(--wu-header-bg);
-  color: var(--md-default-fg-color);
+  color: var(--wu-ink);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   backdrop-filter: saturate(160%) blur(12px);
 }
 .md-header {
   box-shadow: none;
-  border-bottom: 1px solid var(--wu-header-rand);
+  border-bottom: 1px solid var(--wu-line);
+}
+.md-tabs__link {
+  opacity: 1;
+  color: var(--wu-ink-2);
 }
 .md-tabs__link--active {
-  background-color: var(--wu-tab-actief-bg);
-  color: var(--wu-tab-actief-fg);
-  border-radius: 0.3rem;
-  padding: 0 0.4rem;
+  background-color: var(--wu-tag-bg);
+  color: var(--wu-accent);
+  border-radius: 9999px;
+  padding: 0 0.6rem;
+  font-weight: 500;
+}
+.md-nav__link--active {
+  color: var(--wu-accent);
+  font-weight: 500;
+}
+.md-search__form {
+  border-radius: 9999px;
 }
 
-/* ---------- Tabellen: compacter ---------- */
+/* ---------- Tabellen, code, blokken ---------- */
 .md-typeset table:not([class]) {
   font-size: 0.72rem;
+  border: 1px solid var(--wu-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--wu-surface);
+}
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--wu-line);
+}
+.md-typeset pre > code,
+.md-typeset .highlight {
+  border-radius: 10px;
+}
+.md-typeset .admonition,
+.md-typeset details {
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--wu-tag-bg);
+  box-shadow: none;
+}
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background-color: transparent;
+  color: var(--wu-ink);
+  font-weight: 500;
+}
+
+/* ---------- Knoppen: pilvorm zoals op het portfolio ---------- */
+.md-typeset .md-button {
+  border-radius: 9999px;
+  border: 1px solid var(--wu-line);
+  color: var(--wu-accent);
+  font-weight: 400;
+  padding: 0.5em 1.2em;
+}
+.md-typeset .md-button:hover {
+  border-color: var(--wu-accent);
+  background-color: transparent;
+  color: var(--wu-accent);
+}
+/* Filled button keeps the light-theme indigo in both themes so white text stays readable. */
+.md-typeset .md-button--primary {
+  background-color: #533afd;
+  border-color: #533afd;
+  color: #fff;
+}
+.md-typeset .md-button--primary:hover {
+  background-color: #2e2b8c;
+  border-color: #2e2b8c;
+  color: #fff;
+}
+
+/* ---------- Startpagina: kleurverloop zoals de hero van het portfolio ---------- */
+.md-content {
+  position: relative;
+  isolation: isolate;
+}
+.wu-mesh {
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  left: -20%;
+  width: 140%;
+  height: 24rem;
+  transform: skewY(-6deg);
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 60% at 15% 40%, #ffd9a8 0, transparent 70%),
+    radial-gradient(35% 55% at 45% 30%, #c9b8ff 0, transparent 70%),
+    radial-gradient(35% 60% at 72% 45%, #533afd 0, transparent 70%),
+    radial-gradient(30% 50% at 92% 30%, #ea2261 0, transparent 70%);
+}
+[data-md-color-scheme="slate"] .wu-mesh {
+  opacity: 0.28;
+}
+
+/* ---------- Terug naar het portfolio ---------- */
+.wu-terug {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
 }
 
 /* ---------- 404-pagina ---------- */
@@ -90,8 +228,8 @@
 }
 .wu-404__code {
   font-size: 4rem;
-  font-weight: 700;
-  color: var(--md-primary-fg-color);
+  font-weight: 300;
+  color: var(--wu-accent);
 }
 .wu-404__knoppen {
   display: flex;

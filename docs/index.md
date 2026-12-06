@@ -2,6 +2,8 @@
 description: Geanonimiseerde writeup van een blue team SOC in een labo-omgeving, met architectuur, detectie en incident response.
 ---
 
+<div class="wu-mesh" aria-hidden="true"></div>
+
 # Blue team SOC writeup
 
 Deze site beschrijft een Security Operations Center (SOC) dat we met een team van vijf personen opbouwden in een afgeschermde labo-omgeving. Het SOC was ontworpen rond het dreigingsbeeld van een referentieorganisatie en het CyFun-framework op niveau BASIC. De naam en de sector van die referentieorganisatie, de adresplannen en alle namen van personen zijn weggelaten.
@@ -37,3 +39,13 @@ Deze site beschrijft een Security Operations Center (SOC) dat we met een team va
 | [Dashboarding](dashboards.md) | Wat analisten op hun scherm zien |
 | [Incident response en continuïteit](incident-response.md) | IR-plannen, BCP en DRP |
 | [Wat ik geleerd heb](lessons.md) | Mijn eigen terugblik |
+
+## Meer van mij
+
+Dit SOC is een van de projecten op mijn portfolio. Daar vind je ook mijn andere werk rond netwerken, security en automatisatie.
+
+<div class="wu-terug" markdown>
+
+[Naar het SOC-project op mijn portfolio](https://portfolio.xandropalomo03.workers.dev/nl/projects/soc-wazuh-zeek){ .md-button .md-button--primary } [Alle projecten](https://portfolio.xandropalomo03.workers.dev/nl/projects){ .md-button }
+
+</div>

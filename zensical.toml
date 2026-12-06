@@ -2,7 +2,7 @@
 site_url = "https://xandropalomo03.github.io/blue-team-soc-writeup/"
 site_name = "Blue team SOC writeup"
 site_description = "Geanonimiseerde writeup van een blue team SOC: architectuur, detectie en incident response (NL/EN)"
-copyright = "&copy; 2026 Xandro Palomo Fernandez · build lokaal"
+copyright = "&copy; 2026 <a href=\"https://portfolio.xandropalomo03.workers.dev\">Xandro Palomo Fernandez</a> · build lokaal"
 
 extra_css = [
   "stylesheets/extra.css",
