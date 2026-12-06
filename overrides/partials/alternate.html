@@ -1,0 +1,19 @@
+{#- Taalwissel: linkt naar dezelfde pagina in de andere taal (NL op de root, EN onder en/). -#}
+{%- set url = page.url if page and page.url else "" %}
+{%- if url[:3] == "en/" %}{% set nl_url = url[3:] %}{% set en_url = url %}{% else %}{% set nl_url = url %}{% set en_url = "en/" ~ url %}{% endif %}
+<div class="md-header__option">
+  <div class="md-select">
+    <button class="md-header__button md-icon" aria-label="Taal / Language">
+      {% include ".icons/" ~ config.theme.icon.alternate ~ ".svg" %}
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        {%- for alt in config.extra.alternate %}
+        <li class="md-select__item">
+          <a href="{{ (nl_url if alt.lang == 'nl' else en_url) | url }}" hreflang="{{ alt.lang }}" class="md-select__link">{{ alt.name }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

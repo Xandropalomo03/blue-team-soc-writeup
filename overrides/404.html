@@ -1,0 +1,18 @@
+{#- Eigen 404-pagina, tweetalig. -#}
+{% extends "main.html" %}
+
+{% block htmltitle %}
+  <title>404 - {{ config.site_name }}</title>
+{% endblock %}
+
+{% block content %}
+  <div class="wu-404">
+    <div class="wu-404__code" aria-hidden="true">404</div>
+    <h1>Deze pagina bestaat niet (meer)</h1>
+    <p>This page does not exist (anymore). Kies een vertrekpunt / pick a starting point.</p>
+    <div class="wu-404__knoppen">
+      <a class="md-button md-button--primary" href="{{ '.' | url }}">Nederlands</a>
+      <a class="md-button" href="{{ 'en/' | url }}">English</a>
+    </div>
+  </div>
+{% endblock %}

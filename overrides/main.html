@@ -1,0 +1,27 @@
+{#- Eigen aanvullingen op het thema: preview bij het delen van een link (Open Graph). -#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {%- set url = page.url if page and page.url else "" %}
+  {%- if page and page.meta and page.meta.title %}
+    {%- set titel = page.meta.title %}
+  {%- elif page and page.title and page.url %}
+    {%- set titel = page.title | striptags %}
+  {%- else %}
+    {%- set titel = config.site_name %}
+  {%- endif %}
+  {%- if page and page.meta and page.meta.description %}
+    {%- set omschrijving = page.meta.description %}
+  {%- else %}
+    {%- set omschrijving = config.site_description %}
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{% if url[:3] == 'en/' %}en_GB{% else %}nl_BE{% endif %}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{% if titel == config.site_name %}{{ titel }}{% else %}{{ titel }} · {{ config.site_name }}{% endif %}">
+  <meta property="og:description" content="{{ omschrijving }}">
+  {%- if page and page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary">
+{% endblock %}

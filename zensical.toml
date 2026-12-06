@@ -1,0 +1,120 @@
+[project]
+site_url = "https://xandropalomo03.github.io/blue-team-soc-writeup/"
+site_name = "Blue team SOC writeup"
+site_description = "Geanonimiseerde writeup van een blue team SOC: architectuur, detectie en incident response (NL/EN)"
+copyright = "&copy; 2026 Xandro Palomo Fernandez · build lokaal"
+
+extra_css = [
+  "stylesheets/extra.css",
+]
+
+# Tweetalig: Nederlands (brontaal) op de root, Engels onder en/ met dezelfde bestandsnamen.
+# De taalkeuze in de kopbalk (extra.alternate + overrides/partials/alternate.html)
+# springt naar dezelfde pagina in de andere taal.
+nav = [
+  { "Nederlands" = [
+    { "Home" = "index.md" },
+    { "Architectuur" = "architecture.md" },
+    { "Technologiestapel" = "stack.md" },
+    { "Logstroom en data-inname" = "log-pipeline.md" },
+    { "Detectie-engineering" = "detection.md" },
+    { "Dashboarding" = "dashboards.md" },
+    { "Incident response en continuïteit" = "incident-response.md" },
+    { "Wat ik geleerd heb" = "lessons.md" },
+  ] },
+  { "English" = [
+    { "Home" = "en/index.md" },
+    { "Architecture" = "en/architecture.md" },
+    { "Technology stack" = "en/stack.md" },
+    { "Log flow and ingestion" = "en/log-pipeline.md" },
+    { "Detection engineering" = "en/detection.md" },
+    { "Dashboarding" = "en/dashboards.md" },
+    { "Incident response and continuity" = "en/incident-response.md" },
+    { "What I learned" = "en/lessons.md" },
+  ] },
+]
+
+[project.theme]
+custom_dir = "overrides"
+variant = "modern"
+font.text = "Inter"
+font.code = "JetBrains Mono"
+favicon = "assets/favicon.svg"
+language = "nl"
+features = [
+  "content.code.copy",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "lucide/radar"
+
+[[project.theme.palette]]
+primary = "custom"
+accent = "custom"
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Licht thema / Light theme"
+
+[[project.theme.palette]]
+primary = "custom"
+accent = "custom"
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Donker thema / Dark theme"
+
+[[project.theme.palette]]
+primary = "custom"
+accent = "custom"
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Thema van het systeem / System theme"
+
+[[project.extra.alternate]]
+name = "Nederlands"
+link = "./"
+lang = "nl"
+
+[[project.extra.alternate]]
+name = "English"
+link = "en/"
+lang = "en"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets.auto_append = ["includes/afkortingen.md"]
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
