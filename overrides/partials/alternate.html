@@ -3,7 +3,7 @@
 {%- if url[:3] == "en/" %}{% set nl_url = url[3:] %}{% set en_url = url %}{% else %}{% set nl_url = url %}{% set en_url = "en/" ~ url %}{% endif %}
 <div class="md-header__option">
   <div class="md-select">
-    <button class="md-header__button md-icon" aria-label="Taal / Language">
+    <button class="md-header__button md-icon" aria-label="{{ lang.t('select.language') }}">
       {% include ".icons/" ~ config.theme.icon.alternate ~ ".svg" %}
     </button>
     <div class="md-select__inner">
