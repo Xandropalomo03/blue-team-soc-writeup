@@ -1,0 +1,10 @@
+{#-
+  Taal van de thema-UI per sectie: pagina's onder en/ krijgen Engelse UI-teksten
+  en lang="en", de rest volgt config.theme.language (nl). Zelfde opbouw als de
+  standaard partials/language.html van het thema.
+-#}
+{% set url = page.url if page and page.url else "" %}
+{% set language = "en" if url[:3] == "en/" else config.theme.language | d("en", true) %}
+{% import "partials/languages/" ~ language ~ ".html" as lang %}
+{% import "partials/languages/en.html" as fallback %}
+{% macro t(key) %}{{ lang.t(key) or fallback.t(key) or key }}{% endmacro %}

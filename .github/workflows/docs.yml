@@ -1,0 +1,48 @@
+name: Documentation
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controle:
+    name: Controle (geheimen, links)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Geheimen zoeken met gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: 3.x
+      - run: pip install -r requirements.txt
+      - name: Builddatum en commit in de voettekst
+        run: sed -i "s#build lokaal#build $(date -u +%d/%m/%Y), $(git rev-parse --short HEAD)#" zensical.toml
+      - name: Site bouwen in strikte modus (gebroken links doen de build falen)
+        run: zensical build --clean --strict
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
+        with:
+          path: site
+  deploy:
+    name: Publiceren op GitHub Pages
+    needs: controle
+    if: github.event_name == 'push'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v6
+      - uses: actions/deploy-pages@v5
+        id: deployment

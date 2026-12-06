@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Huisstijl writeup. Eén hoofdkleur, licht en donker thema.
+   ========================================================================== */
+
+:root {
+  --wu-kleur: #4f46e5;
+  --wu-kleur-donker: #3730a3;
+  --wu-kleur-licht: #818cf8;
+  --wu-kleur-zacht: #eef2ff;
+}
+
+/* ---------- Licht thema ---------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--wu-kleur);
+  --md-primary-fg-color--light: var(--wu-kleur-licht);
+  --md-primary-fg-color--dark: var(--wu-kleur-donker);
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--wu-kleur);
+  --md-typeset-a-color: var(--wu-kleur-donker);
+
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #111827;
+  --md-default-fg-color--light: #4b5563;
+  --md-default-fg-color--lighter: #9ca3af;
+  --md-default-fg-color--lightest: #e5e7eb;
+  --md-typeset-color: #1f2937;
+  --md-code-bg-color: #f4f5f7;
+  --md-code-fg-color: var(--wu-kleur-donker);
+
+  --wu-header-bg: rgb(255 255 255 / 82%);
+  --wu-header-rand: #e5e7eb;
+  --wu-tab-actief-bg: var(--wu-kleur-zacht);
+  --wu-tab-actief-fg: var(--wu-kleur-donker);
+}
+
+/* ---------- Donker thema ---------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--wu-kleur-licht);
+  --md-primary-fg-color--light: var(--wu-kleur-licht);
+  --md-primary-fg-color--dark: var(--wu-kleur);
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--wu-kleur-licht);
+  --md-typeset-a-color: var(--wu-kleur-licht);
+
+  --md-default-bg-color: #12141c;
+  --md-default-fg-color: #f3f4f6;
+  --md-default-fg-color--light: #c7cad4;
+  --md-default-fg-color--lighter: #8a8fa0;
+  --md-default-fg-color--lightest: #2a2e3b;
+  --md-typeset-color: #e5e7eb;
+  --md-code-bg-color: #1c1f2b;
+  --md-code-fg-color: #c7d2fe;
+  --md-footer-bg-color: #0d0f15;
+  --md-footer-bg-color--dark: #0a0b10;
+
+  --wu-header-bg: rgb(18 20 28 / 80%);
+  --wu-header-rand: #262a36;
+  --wu-tab-actief-bg: rgb(129 140 248 / 16%);
+  --wu-tab-actief-fg: #c7d2fe;
+}
+
+/* ---------- Kopbalk en tabs: rustig vlak met wazige achtergrond ---------- */
+.md-header,
+.md-tabs {
+  background-color: var(--wu-header-bg);
+  color: var(--md-default-fg-color);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+}
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--wu-header-rand);
+}
+.md-tabs__link--active {
+  background-color: var(--wu-tab-actief-bg);
+  color: var(--wu-tab-actief-fg);
+  border-radius: 0.3rem;
+  padding: 0 0.4rem;
+}
+
+/* ---------- Tabellen: compacter ---------- */
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+}
+
+/* ---------- 404-pagina ---------- */
+.wu-404 {
+  text-align: center;
+  padding: 3rem 0;
+}
+.wu-404__code {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
+}
+.wu-404__knoppen {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
